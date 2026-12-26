@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign filename_title = page.name | remove: '.md' %}
+{% assign article_title = page.title | default: filename_title %}
+{% assign body = content | lstrip %}
+{% assign opening = body | slice: 0, 4 %}
+{% if opening == '<h1>' or opening == '<h1 ' %}
+  {% assign first_heading = body | split: '</h1>' | first | strip_html | strip %}
+  {% assign escaped_title = article_title | escape %}
+  {% if first_heading == article_title or first_heading == escaped_title %}
+    {% assign heading_markup = body | split: '</h1>' | first | append: '</h1>' %}
+    {% assign body = body | remove_first: heading_markup %}
+  {% endif %}
+{% endif %}
+<article>
+  <header>
+    {% if heading_markup %}{{ heading_markup }}{% else %}<h1>{{ article_title | escape }}</h1>{% endif %}
+    {% if page.date or page.category %}
+    <p class="metadata">
+      {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time>{% endif %}
+      {% if page.category %}<span>{{ page.category | escape }}</span>{% endif %}
+    </p>
+    {% endif %}
+  </header>
+  <div class="article-body">{{ body }}</div>
+</article>
+<p class="back"><a href="{{ '/' | relative_url }}">記事一覧へ戻る</a></p>

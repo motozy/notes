@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ja' | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign filename_title = page.name | remove: '.md' %}
+  <title>{% if page.layout == 'article' %}{{ page.title | default: filename_title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.layout == 'article' %}
+  <script type="module" src="{{ '/assets/js/mermaid.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/math.js' | relative_url }}"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></div>
+  </header>
+  <main class="container">
+    {{ content }}
+  </main>
+</body>
+</html>

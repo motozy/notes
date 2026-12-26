@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<h1>{{ site.title | escape }}</h1>
+{% if site.description %}<p>{{ site.description | escape }}</p>{% endif %}
+
+<h2>記事一覧</h2>
+{% assign articles = site.pages | where: 'layout', 'article' | sort: 'path' %}
+{% assign categories = articles | group_by: 'category' | sort: 'name' %}
+{% for category in categories %}
+<section class="category">
+  <h3>{{ category.name | default: '未分類' | escape }}</h3>
+  <ul class="articles">
+    {% for article in category.items %}
+    <li>
+      {% assign filename_title = article.name | remove: '.md' %}
+      <a href="{{ article.url | relative_url }}">{{ article.title | default: filename_title | escape }}</a>
+      {% if article.date %}<time class="metadata" datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%Y-%m-%d' }}</time>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>記事はまだありません。</p>
+{% endfor %}

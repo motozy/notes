@@ -1,0 +1,21 @@
+title: 技術メモ
+description: AI・プログラミングの学習記録と実験メモ
+lang: ja
+markdown: kramdown
+highlighter: rouge
+# Keep article URLs at the same directory depth as their Markdown files.
+permalink: date
+
+plugins:
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: false
+
+defaults:
+  - scope:
+      path: articles
+      type: pages
+    values:
+      layout: article
